@@ -19,6 +19,28 @@
     ]
 }
 ```
+#### name
+名稱
+#### artist
+演出者
+#### album
+專輯
+#### url
+提供歌曲連結，您亦可以 `/pokaapi/song/?moduleName=DSM&songRes=original&songId=music_941` 格式回傳，當音樂被讀取到時您將會在 `getSong(req, songRes, songId)` 處理後續之請求
+#### cover
+提供封面圖片，在回傳格式裡，您必須在 Cover 中回傳如以下格式的網址 `/pokaapi/cover/?moduleName=DSM&data=恐龍`，當圖片被讀取到時您將會在 `getCover(data)` 處理後續之請求
+#### bitrate
+bitrate
+#### lrc
+lrc 的 ID，若不提供或是拿到的歌詞格式不符等情況下，會自行搜尋歌詞
+#### source
+來源，請和 `module.exports` 中填寫的 name 一致，不建議填寫`[a-z]` `[A-Z]` `[0-9]`以外的文字
+#### id
+會回傳給模組的資料，想塞啥都行
+#### lyric
+歌詞，目前僅支援 LRC 格式
+
+---
 ### song 
 ```
 {
@@ -89,36 +111,52 @@
 }
 ```
 ## 可串接之 API
+### 名稱
+#### `name`
+- 來源名稱，請和 `module.exports` 中填寫的 name 一致，不建議填寫`[a-z]` `[A-Z]` `[0-9]`以外的文字
+- 回傳 `string` 名稱
 ### 載入
 #### `onLoaded()`
-在模組載入時可執行寫好的程式碼(ex:登入)
+- 在模組載入時可執行寫好的程式碼(ex:登入)
 ### 首頁
 #### `getHome()`
-回傳釘選在首頁的項目，或是推薦的歌單啥的
-
-支援的回傳格式：`albums`,`artists`,`composers`,`playlists`,`folders`,`songs`
+- 回傳釘選在首頁的項目，或是推薦的歌單啥的
+- 支援的回傳格式：`albums`,`artists`,`composers`,`playlists`,`folders`,`songs`
 ### 釘選
 #### `isPinned(type, id, name)`
-確認項目是否釘選，API 會提供類型、ID 和名稱
-
-回傳 `false` 或是 `項目 ID`
+- 確認項目是否釘選，API 會提供類型、ID 和名稱
+- 回傳 `false` 或是 `項目 ID`
 #### `addPin(type, id, name)`
-加入釘選項目，API 會提供類型、ID 和名稱
-
-回傳 `true` 或是 `錯誤原因`
+- 加入釘選項目，API 會提供類型、ID 和名稱
+- 回傳 `true` 或是 `錯誤原因`
 #### `unPin(type, id, name)`
-移除釘選項目，API 會提供類型、ID 和名稱
-
-回傳 `true` 或是 `錯誤原因`
+- 移除釘選項目，API 會提供類型、ID 和名稱
+- 回傳 `true` 或是 `錯誤原因`
 ### 歌曲
 #### `getSong(req, songRes, songId)`
-取得並反代歌曲，API 會提供原始請求、歌曲音質和 ID，您必須處理來自原始請求的 [Range header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Range) 並提供相對應部分的音樂
-
-songRes: `low`,`medium`,`high`,`original`
-
-回傳一個 [`request`](https://github.com/request/request)，為避免雞掰 Chrome 無法跳時間，API 將以 HTTP 206 來 pipe 您回傳的 [`request`](https://github.com/request/request)
+- 取得並反代歌曲，API 會提供原始請求、歌曲音質和 ID，您必須處理來自原始請求的 [Range header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Range) 並提供相對應部分的音樂
+- songRes: `low`,`medium`,`high`,`original`
+- 回傳一個 [`request`](https://github.com/request/request)，為避免雞掰 Chrome 無法跳時間，API 將以 HTTP 206 來 pipe 您回傳的 [`request`](https://github.com/request/request)
 ### 封面
 #### `getCover(data)`
-提供封面圖片，在上頭的回傳格式裡，您必須在 Cover 中回傳如以下格式的網址 `/pokaapi/cover/?moduleName=DSM&data=恐龍`，當圖片被讀取到時會將請求轉到這邊，您必須以拿到的 data 回傳圖片的 [`request`](https://github.com/request/request)
-
-回傳一個 [`request`](https://github.com/request/request)
+- 提供封面圖片，在上頭的回傳格式裡，您必須在 Cover 中回傳如以下格式的網址 `/pokaapi/cover/?moduleName=DSM&data=恐龍`，當圖片被讀取到時會將請求轉到這邊，您必須以拿到的 data 回傳圖片的 [`request`](https://github.com/request/request)
+- 回傳一個 [`request`](https://github.com/request/request)
+### 專輯
+#### `getAlbums()`
+#### `getAlbumSongs(id)`
+### 資料夾
+#### `getFolders()`
+#### `getFolderFiles(id)`
+### 演出者
+#### `getArtists()`
+#### `getArtistAlbums(id)`
+### 作曲者
+#### `getComposers()`
+#### `getComposerAlbums(id)`
+### 播放清單
+#### `getPlaylists()`
+#### `getPlaylistSongs(id)`
+#### `getRandomSongs(id)`
+### 歌詞
+#### `getLyric(id)`
+#### `searchLyrics(keyword)`
