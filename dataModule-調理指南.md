@@ -143,20 +143,47 @@ lrc 的 ID，若不提供或是拿到的歌詞格式不符等情況下，會自�
 - 回傳一個 [`request`](https://github.com/request/request)
 ### 專輯
 #### `getAlbums()`
+- 取得所有專輯
+- 回傳格式：`albums`
 #### `getAlbumSongs(id)`
+- 回傳專輯裡的音樂
+- 回傳格式：`songs`
 ### 資料夾
 #### `getFolders()`
+- 取得所有資料夾
+- 回傳格式：`folders`
 #### `getFolderFiles(id)`
+- 取得資料夾內的資料夾及音樂
+- 回傳格式：`folders`,`songs`
 ### 演出者
 #### `getArtists()`
+- 取得所有演出者
+- 回傳格式：`artists`
 #### `getArtistAlbums(id)`
+- 取得該演出者的專輯
+- 回傳格式：`albums`
 ### 作曲者
 #### `getComposers()`
+- 取得所有作曲者
+- 回傳格式：`composers`
 #### `getComposerAlbums(id)`
+- 取得該作曲者的專輯
+- 回傳格式：`albums`
 ### 播放清單
 #### `getPlaylists()`
+- 取得所有播放清單
+- 回傳格式：`playlists`
 #### `getPlaylistSongs(id)`
+- 透過 ID 取得播放清單歌曲
+- `playlists[0]` 回傳該播放清單
+- 回傳格式：`playlists`,`songs`
 #### `getRandomSongs(id)`
+- 隨便回傳點音樂
+- 回傳格式：`songs`
 ### 歌詞
 #### `getLyric(id)`
+- 透過歌曲 ID 回傳歌詞，您必須回傳 `lyrics` 格式，若無歌詞則在 `lyric` 填寫 `false`
+- 回傳格式：`lyrics`
 #### `searchLyrics(keyword)`
+- 透過關鍵字取得歌詞，您必須回傳 `lyrics` 格式
+- 回傳格式：`lyrics`
