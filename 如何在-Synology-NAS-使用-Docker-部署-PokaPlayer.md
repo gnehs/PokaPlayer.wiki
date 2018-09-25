@@ -1,3 +1,13 @@
+# **PokaPlayer 在此文之後已更改部分架構，部分內容僅供參考，有空會補上**
+
+
+***
+
+***
+
+***
+
+***
 <img width="631" alt="default" src="https://user-images.githubusercontent.com/16719720/44329884-3373a000-a498-11e8-89b1-aef8f44692c4.png">
 
 請先到套件中心安裝 Docker 及 Audio Ststion 
@@ -68,3 +78,4 @@
 <img width="537" alt="default" src="https://user-images.githubusercontent.com/16719720/44331158-594e7400-a49b-11e8-8f8e-0f654b7da366.png">
 
 在容器頁面裡將你剛剛部署的 PokaPlayer 開關打開，沒意外的話應該會在 `http://<你的 NAS IP>:<本機連接埠>/` 看到 PokaPlayer
+
