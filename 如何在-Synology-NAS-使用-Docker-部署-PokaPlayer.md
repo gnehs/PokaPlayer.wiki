@@ -2,7 +2,7 @@
 
 1. 請先到套件中心安裝 Docker 及 Audio Ststion 
 
-*若您無法安裝 Docker 套件請洽詢 Synology 客服人員，這裡不處理此問題
+*若您無法安裝 Docker 套件請洽詢 Synology，這裡不處理此問題
 
 <img width="775" alt="default" src="https://user-images.githubusercontent.com/16719720/44330027-9107ec80-a498-11e8-96d6-e7d880378797.png">
 
