@@ -28,4 +28,5 @@
 
 ![default](https://user-images.githubusercontent.com/16719720/46280052-764b8c00-c59d-11e8-8f88-9c9f38c5bbb9.png)
 
-7. 然後跟著安裝嚮導完成您的設定檔
+7. ~~然後跟著安裝嚮導完成您的設定檔~~
+請勿使用安裝嚮導，請填寫並掛載 config-example.json 
