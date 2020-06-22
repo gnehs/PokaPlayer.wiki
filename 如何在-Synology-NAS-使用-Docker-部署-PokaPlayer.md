@@ -22,9 +22,9 @@
 
 <img width="537" alt="default" src="https://user-images.githubusercontent.com/16719720/44331158-594e7400-a49b-11e8-8f8e-0f654b7da366.png">
 
-6. 在容器頁面裡將你剛剛部署的 PokaPlayer 開關打開，沒意外的話應該會在 `http://<你的 NAS IP>:<本機連接埠>/` 看到 PokaPlayer
+6. 手動填寫 [設定檔](https://github.com/gnehs/PokaPlayer/blob/master/config-simple.json)，並掛載到 `/app/config.json`
+```
+註：必須安裝 mongo 作爲資料庫
+```
 
-![default](https://user-images.githubusercontent.com/16719720/46280052-764b8c00-c59d-11e8-8f88-9c9f38c5bbb9.png)
-
-7. ~~然後跟著安裝嚮導完成您的設定檔~~
-請勿使用安裝嚮導，請填寫並掛載 config-example.json 
+7. 在容器頁面裡將你剛剛部署的 PokaPlayer 開關打開，沒意外的話應該會在 `http://<你的 NAS IP>:<本機連接埠>/` 看到 PokaPlayer
